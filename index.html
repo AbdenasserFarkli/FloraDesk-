@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Gestion de pépinière</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="./index.html" class="logo">🌿 FloraDesk</a>
+        <span>Gestion de pépinière</span>
+    </header>
+
+    <main class="container">
+
+        <!-- Titre de la page -->
+        <section class="page-heading">
+
+            <div>
+                <p class="subtitle">GESTION DU STOCK</p>
+                <h1>Inventaire des plantes</h1>
+                <p>Gérez les plantes de votre pépinière.</p>
+            </div>
+
+            <button type="button" id="add-plant-btn" class="btn-primary">
+                + Ajouter une plante
+            </button>
+
+        </section>
+
+        <!-- Recherche et filtres -->
+        <section class="controls" aria-label="Filtres de recherche">
+
+            <!-- Recherche -->
+            <div class="field">
+                <label for="search-input">Rechercher</label>
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Nom ou nom scientifique..."
+                >
+            </div>
+
+            <!-- Filtre par catégorie -->
+            <div class="field">
+
+                <label for="category-filter">Catégorie</label>
+
+                <select id="category-filter">
+
+                    <option value="">Toutes les catégories</option>
+
+                    <option value="Aromatique">
+                        Aromatique
+                    </option>
+
+                    <option value="Plante d'intérieur">
+                        Plante d'intérieur
+                    </option>
+
+                    <option value="Arbre fruitier">
+                        Arbre fruitier
+                    </option>
+
+                    <option value="Succulente">
+                        Succulente
+                    </option>
+
+                    <option value="Plante ornementale">
+                        Plante ornementale
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Tri -->
+            <div class="field">
+
+                <label for="sort-filter">Trier par</label>
+
+                <select id="sort-filter">
+                    <option value="">Par défaut</option>
+                    <option value="name-asc">Nom : A-Z</option>
+                    <option value="name-desc">Nom : Z-A</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="quantity">Quantité croissante</option>
+                    <option value="quantity-desc">Quantité décroissante</option>
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- Formulaire d'ajout et de modification -->
+        <section id="form-section" class="form-section" hidden>
+
+            <h2 id="form-title">Ajouter une plante</h2>
+
+            <form id="plant-form">
+
+                <div class="form-grid">
+
+                    <!-- Nom -->
+                    <div class="field">
+
+                        <label for="plant-name">Nom de la plante</label>
+
+                        <input
+                            type="text"
+                            id="plant-name"
+                            name="name"
+                            placeholder="Ex : Menthe Verte"
+                            required
+                            aria-describedby="name-error"
+                        >
+
+                        <small id="name-error" class="error"></small>
+
+                    </div>
+
+                    <!-- Nom scientifique -->
+                    <div class="field">
+
+                        <label for="scientific-name">Nom scientifique</label>
+
+                        <input
+                            type="text"
+                            id="scientific-name"
+                            name="scientificName"
+                            placeholder="Ex : Mentha spicata"
+                        >
+
+                    </div>
+
+                    <!-- Catégorie -->
+                    <div class="field">
+
+                        <label for="plant-category">Catégorie</label>
+
+                        <select id="plant-category" name="category" required>
+
+                            <option value="">Choisir une catégorie</option>
+
+                            <option value="Aromatique">
+                                Aromatique
+                            </option>
+
+                            <option value="Plante d'intérieur">
+                                Plante d'intérieur
+                            </option>
+
+                            <option value="Arbre fruitier">
+                                Arbre fruitier
+                            </option>
+
+                            <option value="Succulente">
+                                Succulente
+                            </option>
+
+                            <option value="Plante ornementale">
+                                Plante ornementale
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Exposition -->
+                    <div class="field">
+
+                        <label for="plant-exposure">Exposition</label>
+
+                        <select id="plant-exposure" name="exposition" required>
+
+                            <option value="">Choisir une exposition</option>
+
+                            <option value="Plein soleil">
+                                Plein soleil
+                            </option>
+
+                            <option value="Mi-ombre">
+                                Mi-ombre
+                            </option>
+
+                            <option value="Ombre">
+                                Ombre
+                            </option>
+
+                            <option value="Lumière indirecte">
+                                Lumière indirecte
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Arrosage -->
+                    <div class="field">
+
+                        <label for="plant-watering">Arrosage</label>
+
+                        <select id="plant-watering" name="watering" required>
+
+                            <option value="">Choisir un type d'arrosage</option>
+                            <option value="Faible">Faible</option>
+                            <option value="Modéré">Modéré</option>
+                            <option value="Fréquent">Fréquent</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Quantité -->
+                    <div class="field">
+
+                        <label for="plant-quantity">Quantité</label>
+
+                        <input
+                            type="number"
+                            id="plant-quantity"
+                            name="quantity"
+                            min="0"
+                            step="1"
+                            placeholder="Ex : 10"
+                            required
+                            aria-describedby="quantity-error"
+                        >
+
+                        <small id="quantity-error" class="error"></small>
+
+                    </div>
+
+                    <!-- Prix -->
+                    <div class="field">
+
+                        <label for="plant-price">Prix unitaire (DH)</label>
+
+                        <input
+                            type="number"
+                            id="plant-price"
+                            name="price"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Ex : 15.50"
+                            required
+                            aria-describedby="price-error"
+                        >
+
+                        <small id="price-error" class="error"></small>
+
+                    </div>
+
+                    <!-- Image -->
+                    <div class="field full-width">
+
+                        <label for="plant-image">
+                            URL de l'image (facultatif)
+                        </label>
+
+                        <input
+                            type="url"
+                            id="plant-image"
+                            name="image"
+                            placeholder="https://..."
+                            aria-describedby="image-error"
+                        >
+
+                        <small id="image-error" class="error"></small>
+
+                    </div>
+
+                </div>
+
+                <!-- Boutons du formulaire -->
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        id="cancel-btn"
+                        class="btn-secondary"
+                    >
+                        Annuler
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="save-btn"
+                        class="btn-primary"
+                    >
+                        Enregistrer
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Loader -->
+        <p id="loading" role="status" hidden>
+            Chargement des plantes...
+        </p>
+
+        <!-- Message d'erreur -->
+        <p id="error-message" class="error" role="alert" hidden></p>
+
+        <!-- Aucun résultat -->
+        <p id="empty-message" role="status" hidden>
+            Aucune plante trouvée.
+        </p>
+
+        <!-- Container des cartes -->
+        <section
+            id="plants-container"
+            class="plants-grid"
+            aria-label="Liste des plantes"
+        >
+            <!-- Les cartes seront ajoutées avec JavaScript -->
+        </section>
+
+        <template id="plant-template">
+
+            <article class="plant-card">
+
+                <!-- Image -->
+                <div class="image-wrapper">
+
+                    <img
+                        class="plant-image"
+                        alt=""
+                        loading="lazy"
+                    >
+
+                    <span class="stock-badge" hidden>
+                        Stock critique
+                    </span>
+
+                </div>
+
+                <!-- Informations -->
+                <div class="card-content">
+
+                    <span class="plant-category"></span>
+
+                    <h2 class="plant-name"></h2>
+
+                    <p class="scientific-name"></p>
+
+                    <div class="plant-details">
+
+                        <p>
+                            ☀ Exposition :
+                            <span class="plant-exposure"></span>
+                        </p>
+
+                        <p>
+                            💧 Arrosage :
+                            <span class="plant-watering"></span>
+                        </p>
+
+                        <p>
+                            Stock :
+                            <strong class="plant-quantity"></strong>
+                        </p>
+
+                    </div>
+
+                    <!-- Prix -->
+                    <p class="price">
+                        <span class="plant-price"></span> DH
+                    </p>
+
+                    <!-- Actions -->
+                    <div class="card-actions">
+
+                        <button type="button" class="edit-btn">
+                            Modifier
+                        </button>
+
+                        <button type="button" class="delete-btn">
+                            Supprimer
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </template>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 FloraDesk — Gestion de pépinière
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="./main.js"></script>
+
+</body>
+
+</html>
