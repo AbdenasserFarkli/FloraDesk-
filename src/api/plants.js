@@ -10,8 +10,9 @@ const data = await res.json();
 return data 
 
 } catch (error) {
-    console.log("Error Network ");
-    
+console.error(error.message);    
 }
+        throw error;
+
     
 }
