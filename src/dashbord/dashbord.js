@@ -19,7 +19,6 @@ export function Valeurtotale(data){
 
     
 }
-export function Stockcritique(data) {
 
     const filter = data.filter((e)=>e.quantity<=5)
     console.log(filter);
