@@ -1,4 +1,6 @@
 import { getdata } from "./api/plants.js";
+import { setcatogory,Quantité,Valeurtotale,Stockcritique } from "./dashbord/dashbord.js";
+
 let data;
 try {
     data = await getdata();
@@ -6,6 +8,10 @@ try {
 } catch (error) {
     alert("Impossible de charger les plantes.");
 
+}
+export function geetdata() {
+    return data.plants ;
+    
 }
 export function display() {
     const template = document.getElementById("plant-template");
@@ -48,7 +54,10 @@ export function display() {
         container.appendChild(card);
 
     });
-
+setcatogory(data.plants)
+Quantité(data.plants)
+Valeurtotale(data.plants)
+Stockcritique(data.plants)
 
 
 
@@ -155,3 +164,4 @@ export function categoryfilter(inputUser, selectuser) {
 }
 
 }
+

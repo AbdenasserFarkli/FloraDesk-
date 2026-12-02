@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -34,6 +33,69 @@
 
         </section>
 
+        <!-- Tableau de bord -->
+        <section class="dashboard" aria-labelledby="dashboard-title">
+            <h2 id="dashboard-title">Tableau de bord</h2>
+            <p class="dashboard-description">Vue d'ensemble de votre pépinière</p>
+            <div class="dashboard-grid" aria-live="polite">
+                <article class="dashboard-card">
+                    <span aria-hidden="true">🌿</span>
+                    <h3>Références de plantes</h3>
+                    <p id="total-references" class="dashboard-value">0</p>
+                </article>
+                <article class="dashboard-card">
+                    <span aria-hidden="true">📦</span>
+                    <h3>Quantité totale</h3>
+                    <p id="total-quantity" class="dashboard-value">0</p>
+                </article>
+                <article class="dashboard-card">
+                    <span aria-hidden="true">💰</span>
+                    <h3>Valeur totale du stock</h3>
+                    <p class="dashboard-value"><span id="total-stock-value">0</span> DH</p>
+                </article>
+                <article class="dashboard-card dashboard-card-alert">
+                    <span aria-hidden="true">⚠️</span>
+                    <h3>Stock critique (≤ 5)</h3>
+                    <p id="total-critical-stock" class="dashboard-value">0</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Météo -->
+        <section class="weather-section" aria-labelledby="weather-title">
+            <h2 id="weather-title">Météo de la pépinière</h2>
+            <form id="weather-form" class="weather-form">
+                <div class="field">
+                    <label for="weather-city">Ville</label>
+                    <input type="search" id="weather-city" name="city" placeholder="Ex : Agadir" required maxlength="100">
+                </div>
+                <button type="submit" id="weather-search-btn" class="btn-primary">Rechercher</button>
+            </form>
+            <p id="weather-loading" role="status" hidden>Chargement de la météo...</p>
+            <p id="weather-error" class="error" role="alert" hidden></p>
+            <div id="weather-results" aria-live="polite" hidden>
+                <h3 id="weather-location"></h3>
+                <div class="weather-grid">
+                    <article class="weather-metric">
+                        <h4>Température</h4>
+                        <p><span id="weather-temperature">—</span> °C</p>
+                    </article>
+                    <article class="weather-metric">
+                        <h4>Précipitations</h4>
+                        <p><span id="weather-precipitation">—</span> mm</p>
+                    </article>
+                    <article class="weather-metric">
+                        <h4>Vitesse du vent</h4>
+                        <p><span id="weather-wind">—</span> km/h</p>
+                    </article>
+                </div>
+                <div class="weather-advice-box">
+                    <h4>Conseil du jour</h4>
+                    <p id="weather-advice"></p>
+                </div>
+            </div>
+        </section>
+
         <!-- Recherche et filtres -->
         <section class="controls" aria-label="Filtres de recherche">
 
@@ -41,11 +103,7 @@
             <div class="field">
                 <label for="search-input">Rechercher</label>
 
-                <input
-                    type="search"
-                    id="search-input"
-                    placeholder="Nom ou nom scientifique..."
-                >
+                <input type="search" id="search-input" placeholder="Nom ou nom scientifique...">
             </div>
 
             <!-- Filtre par catégorie -->
@@ -114,14 +172,8 @@
 
                         <label for="plant-name">Nom de la plante</label>
 
-                        <input
-                            type="text"
-                            id="plant-name"
-                            name="name"
-                            placeholder="Ex : Menthe Verte"
-                            required
-                            aria-describedby="name-error"
-                        >
+                        <input type="text" id="plant-name" name="name" placeholder="Ex : Menthe Verte" required
+                            aria-describedby="name-error">
 
                         <small id="name-error" class="error"></small>
 
@@ -132,12 +184,9 @@
 
                         <label for="scientific-name">Nom scientifique</label>
 
-                        <input
-                            type="text"
-                            id="scientific-name"
-                            name="scientificName"
-                            placeholder="Ex : Mentha spicata"
-                        >
+                        <input type="text" id="scientific-name" name="scientificName" placeholder="Ex : Mentha spicata">
+                                                <small id="scientific-error" class="error"></small>
+
 
                     </div>
 
@@ -224,16 +273,8 @@
 
                         <label for="plant-quantity">Quantité</label>
 
-                        <input
-                            type="number"
-                            id="plant-quantity"
-                            name="quantity"
-                            min="0"
-                            step="1"
-                            placeholder="Ex : 10"
-                            required
-                            aria-describedby="quantity-error"
-                        >
+                        <input type="number" id="plant-quantity" name="quantity" min="0" max="10000" value="0" step="1"
+                            placeholder="Ex : 10" required aria-describedby="quantity-error">
 
                         <small id="quantity-error" class="error"></small>
 
@@ -244,16 +285,8 @@
 
                         <label for="plant-price">Prix unitaire (DH)</label>
 
-                        <input
-                            type="number"
-                            id="plant-price"
-                            name="price"
-                            min="0.01"
-                            step="0.01"
-                            placeholder="Ex : 15.50"
-                            required
-                            aria-describedby="price-error"
-                        >
+                        <input type="number" id="plant-price" name="price" min="1" step="0.01" placeholder="Ex : 15.50"
+                            required aria-describedby="price-error">
 
                         <small id="price-error" class="error"></small>
 
@@ -266,13 +299,8 @@
                             URL de l'image (facultatif)
                         </label>
 
-                        <input
-                            type="url"
-                            id="plant-image"
-                            name="image"
-                            placeholder="https://..."
-                            aria-describedby="image-error"
-                        >
+                        <input type="url" id="plant-image" name="image" placeholder="https://..."
+                            aria-describedby="image-error">
 
                         <small id="image-error" class="error"></small>
 
@@ -283,19 +311,11 @@
                 <!-- Boutons du formulaire -->
                 <div class="form-actions">
 
-                    <button
-                        type="button"
-                        id="cancel-btn"
-                        class="btn-secondary"
-                    >
+                    <button type="button" id="cancel-btn" class="btn-secondary">
                         Annuler
                     </button>
 
-                    <button
-                        type="submit"
-                        id="save-btn"
-                        class="btn-primary"
-                    >
+                    <button type="submit" id="save-btn" class="btn-primary">
                         Enregistrer
                     </button>
 
@@ -319,11 +339,7 @@
         </p>
 
         <!-- Container des cartes -->
-        <section
-            id="plants-container"
-            class="plants-grid"
-            aria-label="Liste des plantes"
-        >
+        <section id="plants-container" class="plants-grid" aria-label="Liste des plantes">
             <!-- Les cartes seront ajoutées avec JavaScript -->
         </section>
 
@@ -334,11 +350,7 @@
                 <!-- Image -->
                 <div class="image-wrapper">
 
-                    <img
-                        class="plant-image"
-                        alt=""
-                        loading="lazy"
-                    >
+                    <img class="plant-image" alt="" loading="lazy">
 
                     <span class="stock-badge" hidden>
                         Stock critique
