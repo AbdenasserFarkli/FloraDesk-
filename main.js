@@ -1,10 +1,10 @@
 import { display } from "./src/display.js";
-import { eventserche,eventselcet,eventselct2,eventmodifier,eventsubmet,eventforminput,eventromeve,addplants,canel } from "./src/event.js";
+import { eventmodifier,eventsubmet,eventforminput,eventromeve,addplants,canel,filterbyeventbyselect,filterbyeventinput } from "./src/event.js";
 import { validinputmeto,getdat } from "./src/meteo/event.js";
+
 display()
-eventserche()
-eventselcet()
-eventselct2()
+filterbyeventbyselect()
+filterbyeventinput()
 eventforminput()
 eventmodifier()
 eventsubmet()

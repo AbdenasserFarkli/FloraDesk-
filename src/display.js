@@ -21,7 +21,6 @@ export function display() {
     data.plants.forEach(element => {
         const card = template.content.cloneNode(true);
 
-
         card.querySelector(".plant-name").textContent = element.name;
 
         card.querySelector(".scientific-name").textContent = element.scientificName;
@@ -54,6 +53,7 @@ export function display() {
         container.appendChild(card);
 
     });
+
 setcatogory(data.plants)
 Quantité(data.plants)
 Valeurtotale(data.plants)
@@ -162,6 +162,30 @@ export function categoryfilter(inputUser, selectuser) {
 }else{
     displaydatafilter(data.plants)
 }
+
+}
+export function applyFilters(inputUser, selectuser,selectuser2) {
+ const filterdta= data.plants.filter((d)=>{
+     return (d.name.toLowerCase().includes(inputUser.toLowerCase().trim())&&(d.category==selectuser || selectuser =="" ))
+
+ })
+     if (selectuser2=="name-asc") {
+      filterdta.sort((a,b)=>a.name.localeCompare(b.name))
+    }else if (selectuser2=="name-desc") {
+   filterdta.sort((a,b)=>b.name.localeCompare(a.name))
+    }else if (selectuser2=="price-asc") {
+     filterdta.sort((a,b)=>a.price - b.price )
+    }else if (selectuser2=="price-desc") {
+      filterdta.sort((a,b)=>b.price - a.price )
+    } else if (selectuser2 === "quantity") {
+   filterdta.sort((a, b) => a.quantity - b.quantity);
+} else if (selectuser2 === "quantity-desc") {
+    filterdta.sort((a, b) => b.quantity - a.quantity);
+ 
+}
+    displaydatafilter(filterdta)
+
+    
 
 }
 

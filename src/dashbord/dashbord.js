@@ -7,7 +7,7 @@ export function setcatogory(data) {
     document.getElementById("total-references").textContent=felterrepeat.size;
 }
 export function Quantité (data) {
-    const Quantite =data.reduce((total,sum)=>total+sum.quantity,0)
+    const Quantite =data.reduce((total,sum)=>total+sum.quantity ,0)
         document.getElementById("total-quantity").textContent=Quantite;
 
     
@@ -15,8 +15,6 @@ export function Quantité (data) {
 export function Valeurtotale(data){
         const total =data.reduce((total,sum)=>total+sum.price,0)
                 document.getElementById("total-stock-value").textContent=total;
-
-
     
 }
 export function Stockcritique(data) {
