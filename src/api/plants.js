@@ -10,9 +10,10 @@ const data = await res.json();
 return data 
 
 } catch (error) {
-console.error(error.message);    
-}
+console.error(error.message);  
         throw error;
+
+}
 
     
 }
