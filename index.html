@@ -68,12 +68,13 @@
                 <div class="field">
                     <label for="weather-city">Ville</label>
                     <input type="search" id="weather-city" name="city" placeholder="Ex : Agadir" required maxlength="100">
+                    <p id="error-weather"></p>
                 </div>
                 <button type="submit" id="weather-search-btn" class="btn-primary">Rechercher</button>
             </form>
             <p id="weather-loading" role="status" hidden>Chargement de la météo...</p>
             <p id="weather-error" class="error" role="alert" hidden></p>
-            <div id="weather-results" aria-live="polite" hidden>
+            <div id="weather-results" aria-live="polite" hidden >
                 <h3 id="weather-location"></h3>
                 <div class="weather-grid">
                     <article class="weather-metric">

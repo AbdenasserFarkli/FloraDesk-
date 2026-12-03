@@ -110,6 +110,14 @@ export function addplants() {
     addbutton.addEventListener("click", () => {
         formSection.hidden = false
         mode = "add"
+        formSection.querySelector("#plant-name").value = ""
+    formSection.querySelector("#scientific-name").value = ""
+    formSection.querySelector("#plant-category").value = ""
+    formSection.querySelector("#plant-exposure").value = ""
+    formSection.querySelector("#plant-watering").value = ""
+    formSection.querySelector("#plant-quantity").value = ""
+    formSection.querySelector("#plant-price").value = ""
+    formSection.querySelector("#plant-image").value = ""
 
 
 
@@ -153,6 +161,7 @@ export function eventromeve() {
         if (targetClick !== null) {
             const cart = targetClick.closest(".plant-card")
             const conf = confirm("Voulez-vous vraiment supprimer cette plante ?");
+            
             if (conf) {
                 
                 const cardID = cart.dataset.id

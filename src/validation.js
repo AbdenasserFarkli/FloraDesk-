@@ -89,3 +89,9 @@ export function validPrix() {
 
     return isValid;
 }
+
+export function valaderinput(input) {
+    const regex = /^[\p{L}\p{M}][\p{L}\p{M} '-]{1,79}$/u;
+   return  regex.test(input.trim())
+    
+}
