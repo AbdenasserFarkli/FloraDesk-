@@ -1,10 +1,10 @@
 
 export function setcatogory(data) {
-    const filterGa=data.map((e)=>{
-       return  e.category;
-    })
-    const felterrepeat=new Set(filterGa)
-    document.getElementById("total-references").textContent=felterrepeat.size;
+    // const filterGa=data.map((e)=>{
+    //    return  e.category;
+    // })
+    // const felterrepeat=new Set(filterGa)
+    document.getElementById("total-references").textContent=data.length;
 }
 export function Quantité (data) {
     const Quantite =data.reduce((total,sum)=>total+sum.quantity ,0)
