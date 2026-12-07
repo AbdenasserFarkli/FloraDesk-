@@ -15,6 +15,7 @@ canel()
 
 const btn =document.getElementById("weather-search-btn")
 btn.disabled=true
+
 btn.style.backgroundColor ="gray"
 validinputmeto()
 getdat()
