@@ -37,7 +37,7 @@ export function display() {
         }
         if (element.quantity == 0) {
             card.querySelector(".plant-quantity").textContent = "Rupture de stock";
-            card.querySelector(".plant-details").children[2].style.backgroundColor = "red";
+            card.querySelector(".plant-details").children[2].style.color = "red";
 
 
             card.querySelector(".plant-details").children[2].style.backgroundColor = "red";
