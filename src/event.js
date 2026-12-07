@@ -21,7 +21,7 @@ const container = document.getElementById("plants-container");
 
 
 export function filterbyeventinput() {
-    document.querySelector(".controls").addEventListener("input",(e) => {
+    document.querySelector(".controls").addEventListener("input", (e) => {
         e.preventDefault()
         applyFilters(serche.value, filterselcet.value, sortfilter.value)
 
@@ -30,7 +30,7 @@ export function filterbyeventinput() {
 
 }
 export function filterbyeventbyselect() {
-    document.querySelector(".controls").addEventListener("change",(e) => {
+    document.querySelector(".controls").addEventListener("change", (e) => {
         e.preventDefault()
         applyFilters(serche.value, filterselcet.value, sortfilter.value)
 
@@ -87,6 +87,7 @@ export function eventmodifier() {
         if (targetClick !== null) {
             mode = "edit";
             const cart = targetClick.closest(".plant-card")
+            document.getElementById("form-title").textContent = " modifier une plante"
             formSection.hidden = false
 
             infotargetcart(cart.dataset.id)
@@ -107,7 +108,11 @@ const addbutton = document.getElementById("add-plant-btn")
 
 export function addplants() {
     addbutton.addEventListener("click", () => {
+
         formSection.hidden = false
+        document.getElementById("form-title").textContent = " modifier une plante"
+
+
         mode = "add"
         formSection.querySelector("#plant-name").value = ""
         formSection.querySelector("#scientific-name").value = ""
